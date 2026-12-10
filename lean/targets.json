@@ -24,6 +24,30 @@
           "value": "该刻画确定了哪些相邻素数的乘积在左右距离二和四的四个位置上都是素数。"
         }
       },
+      "review": {
+        "boundary_cases": "At input two the next prime is three and the minus-two offset is four, so the conjunction fails. At input three the next prime is five and the four offsets give eleven, thirteen, seventeen and nineteen.",
+        "correspondence": {
+          "conclusion": "The four specified numbers are prime simultaneously exactly when the input is three, which yields the four primes listed by Krizek.",
+          "correspondence": "The first offset fixes the center. The center is strictly increasing on prime inputs because the smaller factor strictly increases and the positive successor prime is nondecreasing. Therefore uniqueness of the quadruplet is equivalent to uniqueness of the input. The witness at three supplies attainment.",
+          "definitions": "The next prime is the least prime strictly greater than the input. The product of the input and its successor is tested at the two negative and two positive offsets.",
+          "hypotheses": "The input ranges over natural numbers under the sole assumption that it is prime. Its successor is defined by leastness and requires no twin-prime hypothesis.",
+          "reviewer": "site-review-nMZp1FGCW3HyNG0WoQaea-4wwQBKA2wCZRXKlQGI0Fk",
+          "scope": "This is the full next-prime conjecture in the second sentence. The first sentence gives an argued twin-prime specialization, and the sequence name and formula describe the general sequence of prime quadruplets.",
+          "source_statement": "The second sentence of Jaroslav Krizek’s signed OEIS A136162 comment calls the quadruplet eleven, thirteen, seventeen and nineteen the unique one centered at a product of consecutive primes, with input three."
+        },
+        "dependencies": "The frozen target imports the Mathlib modules for basic and infinite natural primes. The least-witness operator makes the choice independent of any extra arithmetic or literature assumption.",
+        "domains": "The input, successor, product and offsets are natural numbers. Primality excludes inputs zero and one, and the prime input and its successor force the product to be at least six.",
+        "evidence": {
+          "audit_sha256": "9041e7a2d0a62a18a3054b6b607e3c380ff3ac7cd29febc18e908e30b60a2e53",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c14f0ed71fc6c2b8b94f45325776cf8e303d4d5884a7574a6d8d33729366f9a4"
+        },
+        "nonvacuity": "Input three satisfies the premise and all four offset terms are prime. The forward implication excludes every other prime input, and the reverse implication asserts attainment.",
+        "preparer": "site-publication-18797366de70aeec0f1f58b434605788f801eca5",
+        "reviewer": "site-review-nMZp1FGCW3HyNG0WoQaea-4wwQBKA2wCZRXKlQGI0Fk",
+        "source_sha256": "8513d6358c99e9ace3ace801aec9f88ed36d5e166a39c09c60b05443ecd7f3ed",
+        "target_digest": "f49608125bb21da3f78d1eacb91353d8dc77568eee8dd2cb0df8f26d9af170de"
+      },
       "source": {
         "authors": [
           "Jaroslav Krizek"
@@ -34,7 +58,7 @@
         "revision": "18797366de70aeec0f1f58b434605788f801eca5",
         "sha256": "8513d6358c99e9ace3ace801aec9f88ed36d5e166a39c09c60b05443ecd7f3ed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f49608125bb21da3f78d1eacb91353d8dc77568eee8dd2cb0df8f26d9af170de"
     }
   }
