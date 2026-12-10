@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest prime input is two, whose strictly larger successor prime is three. The product is at least six, so neither subtraction is truncated.",
+      "clause": "prime-natural-domain",
+      "conclusion": "After the primality premise, every prime input satisfies the same biconditional characterizing when all four offsets are prime.",
+      "definitions": "The four offset tests use natural-number arithmetic, including subtraction from the same natural product in each test.",
+      "dependencies": "Mathlib supplies natural primality and existence of a prime above any prescribed natural bound through the frozen imports.",
+      "hypotheses": "The source explicitly says that the input is prime. The target makes primality the sole premise on that input.",
+      "nonvacuity": "Two and three are both in the domain. The first has a composite offset, and the second realizes the listed quadruplet.",
+      "quantifiers": "Every natural number is bound by the universal quantifier, and the primality premise restricts the assertion to every prime input.",
+      "scope_and_credit": "The prime-input premise is in the second sentence of the comment signed by Jaroslav Krizek on July 7, 2017, on OEIS A136162.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least witnesses for inputs two and three are three and five, so the corresponding products are six and fifteen.",
+      "clause": "strict-successor-and-product",
+      "conclusion": "The target binds the product locally as the input times that least witness. All four offset primality predicates use this same product.",
+      "definitions": "Nat.find selects the least witness that is prime and at least the input plus one, which is the same as the least prime strictly greater than the input.",
+      "dependencies": "The product depends only on multiplication and the least prime furnished by Mathlib. The search predicate fixes the successor uniquely.",
+      "hypotheses": "The surrounding premise supplies primality of the input. Prime infinitude supplies the successor for every natural input without an additional premise.",
+      "nonvacuity": "A prime exists at or above the input plus one, and the least such prime is unique in the natural-number order.",
+      "quantifiers": "The successor and the product are fixed for each bound input. The source uses the immediate successor, with no independent choice of a second prime.",
+      "scope_and_credit": "This construction is the next-prime product in Krizek’s second sentence. Blueprint Definitions 1.1 and 1.2 identify the same objects.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Input two has product six and its minus-two offset is four. The natural subtraction at the minus-four offset stays within the ordinary integer difference.",
+      "clause": "offsets-and-uniqueness",
+      "conclusion": "The forward implication says all four terms can be prime only at input three. The reverse implication asserts that input three makes all four prime.",
+      "definitions": "The four offsets are minus four, minus two, plus two and plus four. Their increasing differences from the first term are zero, two, six and eight.",
+      "dependencies": "The first offset determines the product. The product grows strictly with the prime input because the input grows and the successor is nondecreasing.",
+      "hypotheses": "The input must be prime and the product uses its immediate successor. Each of the four offset terms must satisfy its own primality predicate.",
+      "nonvacuity": "The reverse implication has the explicit instance at input three, where all four terms are prime, so uniqueness includes actual attainment.",
+      "quantifiers": "The conjunction is tested for each prime input, and the biconditional fixes both the implication to equality with three and its converse.",
+      "scope_and_credit": "Krizek’s second sentence claims the unique quadruplet for consecutive prime factors. The first sentence supplies the already argued twin-prime case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product fifteen exceeds both subtracted constants, so ordinary subtraction gives eleven and thirteen, followed by seventeen and nineteen on addition.",
+      "clause": "attainment-at-three",
+      "conclusion": "In the backward implication the equality with three forces the product to be fifteen. The conjunction there asserts the primality of exactly the listed terms.",
+      "definitions": "The successor prime of three is five and the product is fifteen. The same ordered offsets yield eleven, thirteen, seventeen and nineteen.",
+      "dependencies": "This specialization follows from the frozen successor definition, ordinary natural arithmetic and the four fixed primality tests.",
+      "hypotheses": "The input three satisfies the prime-input premise. The least prime strictly above three is five because four is composite.",
+      "nonvacuity": "The four displayed values are all prime and provide the explicit witness named in the original conjecture.",
+      "quantifiers": "The backward implication specializes the universally bound input to three and checks all four offsets for that one input.",
+      "scope_and_credit": "The explicit quadruplet and its corresponding input are stated in Krizek’s own signed conjecture. Blueprint Theorem 1.3 proves this direction too.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c14f0ed71fc6c2b8b94f45325776cf8e303d4d5884a7574a6d8d33729366f9a4",
+  "repository": "lean4human/L4H-20261210-221703-47C0-KrizekNextPrimeProductQuadruplet",
+  "reviewer_operation": "site-review-nMZp1FGCW3HyNG0WoQaea-4wwQBKA2wCZRXKlQGI0Fk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean target account for the entire second sentence of Krizek’s signed comment, including the prime-input domain, the least strictly greater prime, their product, all four offsets, uniqueness and the explicit instance at three. The first sentence is an already argued specialization with twin prime factors. The sequence definition imposes no next-prime-product constraint. The team’s later theorem resolves the second sentence in both directions.",
+  "source_digest": "8513d6358c99e9ace3ace801aec9f88ed36d5e166a39c09c60b05443ecd7f3ed",
+  "target_id": "proposition"
+}

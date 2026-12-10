@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in the natural numbers with natural-number subtraction. The input $q$ is prime.",
+      "id": "prime-natural-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ q : ℕ, q.Prime →\n    let Q : ℕ := q * Nat.find (Nat.exists_infinite_primes (q + 1))\n    (Nat.Prime (Q - 4) ∧ Nat.Prime (Q - 2) ∧\n      Nat.Prime (Q + 2) ∧ Nat.Prime (Q + 4)) ↔ q = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a prime $q$, let $\\operatorname{nextprime}(q)$ be the least prime strictly greater than $q$, and put $Q=q\\operatorname{nextprime}(q)$.",
+      "id": "strict-successor-and-product",
+      "lean_fragment": "    let Q : ℕ := q * Nat.find (Nat.exists_infinite_primes (q + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the four numbers\n\n$$Q-4,\\quad Q-2,\\quad Q+2,\\quad Q+4$$\n\nare all prime if and only if $q=3$.",
+      "id": "offsets-and-uniqueness",
+      "lean_fragment": "    (Nat.Prime (Q - 4) ∧ Nat.Prime (Q - 2) ∧\n      Nat.Prime (Q + 2) ∧ Nat.Prime (Q + 4)) ↔ q = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $q=3$, the four numbers are $11,13,17,19$.",
+      "id": "attainment-at-three",
+      "lean_fragment": "    let Q : ℕ := q * Nat.find (Nat.exists_infinite_primes (q + 1))\n    (Nat.Prime (Q - 4) ∧ Nat.Prime (Q - 2) ∧\n      Nat.Prime (Q + 2) ∧ Nat.Prime (Q + 4)) ↔ q = 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-18797366de70aeec0f1f58b434605788f801eca5",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full characterization for every prime input. The input three realizes the listed quadruplet, and the complete Lean proof establishes that it is the unique such input.",
+      "credit": "Jaroslav Krizek proposed the conjecture in a comment dated July 7, 2017. Harry J. Smith created the OEIS sequence entry. Trureturing supplied the complete Lean proof.",
+      "motivation": "The sequence lists prime quadruplets. Krizek asked which of them can surround a product of consecutive primes with prime neighbors two and four units away on either side.",
+      "statement": "For a prime $q$, let $\\operatorname{nextprime}(q)$ be the least prime strictly greater than $q$, and put $Q=q\\operatorname{nextprime}(q)$. Show that the four numbers\n\n$$Q-4,\\quad Q-2,\\quad Q+2,\\quad Q+4$$\n\nare all prime if and only if $q=3$. For $q=3$, the four numbers are $11,13,17,19$.",
+      "title": "Krizek’s conjecture on prime quadruplets around products of consecutive primes"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个素数输入给出完整刻画。输入三得到原文所列的四元组，完整的 Lean 证明还确立了这个输入的唯一性。",
+      "credit": "Jaroslav Krizek 在署期为 2017 年 7 月 7 日的 OEIS 评论中提出猜想。Harry J. Smith 创建了数列条目。Trureturing 提供了完整的 Lean 证明。",
+      "motivation": "这个数列列出素数四元组。Krizek 问的是哪些四元组来自相邻素数的乘积，四个素数分别位于该乘积左右距离二和四的位置。",
+      "statement": "对任意素数 $q$，记 $\\operatorname{nextprime}(q)$ 为严格大于 $q$ 的最小素数，并令 $Q=q\\operatorname{nextprime}(q)$。证明以下四个数\n\n$$Q-4,\\quad Q-2,\\quad Q+2,\\quad Q+4$$\n\n全是素数，当且仅当 $q=3$。当 $q=3$ 时，这四个数依次为 $11,13,17,19$。",
+      "title": "Krizek 关于相邻素数乘积周围素数四元组的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221703-47C0-KrizekNextPrimeProductQuadruplet",
+  "review_scope": {
+    "boundary_cases": "At input two the next prime is three and the minus-two offset is four, so the conjunction fails. At input three the next prime is five and the four offsets give eleven, thirteen, seventeen and nineteen.",
+    "correspondence": {
+      "conclusion": "The four specified numbers are prime simultaneously exactly when the input is three, which yields the four primes listed by Krizek.",
+      "correspondence": "The first offset fixes the center. The center is strictly increasing on prime inputs because the smaller factor strictly increases and the positive successor prime is nondecreasing. Therefore uniqueness of the quadruplet is equivalent to uniqueness of the input. The witness at three supplies attainment.",
+      "definitions": "The next prime is the least prime strictly greater than the input. The product of the input and its successor is tested at the two negative and two positive offsets.",
+      "hypotheses": "The input ranges over natural numbers under the sole assumption that it is prime. Its successor is defined by leastness and requires no twin-prime hypothesis.",
+      "reviewer": "site-review-nMZp1FGCW3HyNG0WoQaea-4wwQBKA2wCZRXKlQGI0Fk",
+      "scope": "This is the full next-prime conjecture in the second sentence. The first sentence gives an argued twin-prime specialization, and the sequence name and formula describe the general sequence of prime quadruplets.",
+      "source_statement": "The second sentence of Jaroslav Krizek’s signed OEIS A136162 comment calls the quadruplet eleven, thirteen, seventeen and nineteen the unique one centered at a product of consecutive primes, with input three."
+    },
+    "dependencies": "The frozen target imports the Mathlib modules for basic and infinite natural primes. The least-witness operator makes the choice independent of any extra arithmetic or literature assumption.",
+    "domains": "The input, successor, product and offsets are natural numbers. Primality excludes inputs zero and one, and the prime input and its successor force the product to be at least six.",
+    "nonvacuity": "Input three satisfies the premise and all four offset terms are prime. The forward implication excludes every other prime input, and the reverse implication asserts attainment.",
+    "preparer": "site-publication-18797366de70aeec0f1f58b434605788f801eca5",
+    "reviewer": "site-review-nMZp1FGCW3HyNG0WoQaea-4wwQBKA2wCZRXKlQGI0Fk",
+    "source_sha256": "8513d6358c99e9ace3ace801aec9f88ed36d5e166a39c09c60b05443ecd7f3ed",
+    "target_digest": "f49608125bb21da3f78d1eacb91353d8dc77568eee8dd2cb0df8f26d9af170de"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jaroslav Krizek"
+    ],
+    "locator": "OEIS A136162, Comments, the sentence beginning Conjecture in Jaroslav Krizek’s comment dated July 7, 2017",
+    "path": "README.md",
+    "prior_credit": "Jaroslav Krizek proposed the conjecture. Harry J. Smith created the OEIS sequence entry. The complete Lean proof comes from Trureturing.",
+    "revision": "18797366de70aeec0f1f58b434605788f801eca5",
+    "sha256": "8513d6358c99e9ace3ace801aec9f88ed36d5e166a39c09c60b05443ecd7f3ed"
+  },
+  "source_digest": "8513d6358c99e9ace3ace801aec9f88ed36d5e166a39c09c60b05443ecd7f3ed",
+  "sources": {
+    "README.md": {
+      "sha256": "8513d6358c99e9ace3ace801aec9f88ed36d5e166a39c09c60b05443ecd7f3ed"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Data.Nat.Prime.Infinite\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℕ, q.Prime →\n    let Q : ℕ := q * Nat.find (Nat.exists_infinite_primes (q + 1))\n    (Nat.Prime (Q - 4) ∧ Nat.Prime (Q - 2) ∧\n      Nat.Prime (Q + 2) ∧ Nat.Prime (Q + 4)) ↔ q = 3\n",
+    "state": "preparing",
+    "target_digest": "f49608125bb21da3f78d1eacb91353d8dc77568eee8dd2cb0df8f26d9af170de"
+  },
+  "target_id": "proposition"
+}
