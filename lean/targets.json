@@ -31,11 +31,11 @@
         "locator": "OEIS A136162, Comments, the sentence beginning Conjecture in Jaroslav Krizek’s comment dated July 7, 2017",
         "path": "README.md",
         "prior_credit": "Jaroslav Krizek proposed the conjecture. Harry J. Smith created the OEIS sequence entry. The complete Lean proof comes from Trureturing.",
-        "revision": "18797366de70aeec0f1f58b434605788f801eca5",
-        "sha256": "8513d6358c99e9ace3ace801aec9f88ed36d5e166a39c09c60b05443ecd7f3ed"
+        "revision": "1aa2c67cd9fcf720bcf71537422c0fefe9d38569",
+        "sha256": "f2b81065f9ce13fc157520133bd8ba015250c78b63054abef64103d1dca1589a"
       },
       "state": "preparing",
-      "target_digest": "f49608125bb21da3f78d1eacb91353d8dc77568eee8dd2cb0df8f26d9af170de"
+      "target_digest": "2cdebab39ddfb2ea48e7b4c29c4c4fc1b80136f1600ae25e45bc6151b5a53afa"
     }
   }
 }
