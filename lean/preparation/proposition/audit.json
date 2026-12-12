@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest admissible input is two, and its successor is at least three. The product is therefore at least six on the whole domain, so subtraction is exact.",
+      "clause": "prime-natural-domain",
+      "conclusion": "For each admissible input, the goal is the equivalence between simultaneous primality of the offsets and equality of the input with three.",
+      "definitions": "The input, the product and the four offset terms all use the natural numbers, including natural subtraction for the two lower offsets.",
+      "dependencies": "The target uses Mathlib natural primes, prime infinitude and least witnesses. The restored direct import supplies the least-witness operator used in the declaration.",
+      "hypotheses": "Krizek expressly requires a prime input. Primality is the single input hypothesis in Lean and excludes zero and one.",
+      "nonvacuity": "Three lies in the prime-input domain and realizes the four primes listed in the signed comment.",
+      "quantifiers": "The universal binder ranges over all natural numbers and the implication imposes the full biconditional at each prime input.",
+      "scope_and_credit": "The prime-input requirement comes from the sentence beginning Conjecture in Jaroslav Krizek’s signed OEIS comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At inputs two and three the least witnesses are three and five, giving products six and fifteen respectively.",
+      "clause": "strict-successor-and-product",
+      "conclusion": "The local natural number is the input multiplied by its least strictly larger prime, and all four primality tests refer to that one number.",
+      "definitions": "The existence theorem supplies a prime at least one greater than the input. The least witness of that predicate is the least prime strictly larger than the input.",
+      "dependencies": "The term uses Nat.find from the restored direct import and Nat.exists_infinite_primes at the input plus one from Mathlib’s infinite-primes module.",
+      "hypotheses": "The primality premise applies to the input. Infinitude of primes gives the successor throughout the natural numbers without a gap assumption.",
+      "nonvacuity": "The natural numbers admit a least witness whenever the predicate has a witness, and prime infinitude supplies one above every input.",
+      "quantifiers": "Each prime input determines its own immediate successor and a single product, so there is no quantifier over a freely chosen second factor.",
+      "scope_and_credit": "Krizek’s second sentence uses the next-prime product. Blueprint Definitions 1.1 and 1.2 provide the same successor and multiplication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Input two gives product six, so the minus-two term is four and the conjunction fails. Both subtractions stay within the natural-number range.",
+      "clause": "offsets-and-uniqueness",
+      "conclusion": "Simultaneous primality forces the input to be three, and input three makes all four terms prime. This is the complete characterization in the signed comment.",
+      "definitions": "The four offsets are minus four, minus two, plus two and plus four. Starting at the least entry, their gaps from it are zero, two, six and eight.",
+      "dependencies": "The first offset determines the center. On prime inputs, the product strictly increases because the input strictly increases and its positive successor is nondecreasing.",
+      "hypotheses": "The prime input and its immediate successor determine the center. Each of the four offset terms has its own primality test.",
+      "nonvacuity": "The backward direction realizes the quadruplet, so the forward uniqueness assertion refers to an existing quadruplet.",
+      "quantifiers": "The four predicates are conjoined at one prime input. The biconditional asserts both the uniqueness implication and the attainment implication.",
+      "scope_and_credit": "The four offsets and the claimed uniqueness belong to Krizek’s second sentence. The first sentence gives a written argument for the twin-prime specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The center fifteen is greater than both subtracted constants, giving eleven and thirteen below it and seventeen and nineteen above it.",
+      "clause": "attainment-at-three",
+      "conclusion": "At the input named by the source, the conjunction asserts primality of exactly the four listed values in the same order.",
+      "definitions": "The least prime strictly above three is five. Multiplication gives fifteen, and applying the four ordered offsets gives eleven, thirteen, seventeen and nineteen.",
+      "dependencies": "The attainment claim is the reverse implication for the same least-witness definition, multiplication and natural arithmetic used throughout the target.",
+      "hypotheses": "Three satisfies the prime-input premise. Four is composite and five is prime, which fixes the least witness above three.",
+      "nonvacuity": "The four displayed values are prime and furnish the explicit instance required by the uniqueness claim.",
+      "quantifiers": "The reverse direction substitutes three for the universally bound prime input and asserts primality of all four resulting terms.",
+      "scope_and_credit": "Krizek’s signed conjecture names the quadruplet and its input. The fixed Trureturing theorem includes the reverse implication establishing this instance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "906ec9cf18ff429e96efdd2da9f7219a2414cbbf7e2328f44b9a7d2d65dc4514",
+  "repository": "lean4human/L4H-20261210-221703-47C0-KrizekNextPrimeProductQuadruplet",
+  "reviewer_operation": "site-review-r8Elt7me98fzUjPfbF43yANLMjT2sXifrk7ZnM9P6ac",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four audited clauses cover the entire conjecture in the second sentence of Krizek’s signed OEIS comment. They account for the prime-input domain, the strictly greater least prime, the product, the four offsets, uniqueness and the stated attainment at three. The first sentence supplies a written argument in the twin-prime case, and the other sequence material defines the ambient quadruplets. The cited later theorem has both directions of this same conjecture.",
+  "source_digest": "f2b81065f9ce13fc157520133bd8ba015250c78b63054abef64103d1dca1589a",
+  "target_id": "proposition"
+}
