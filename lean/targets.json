@@ -24,6 +24,30 @@
           "value": "该刻画确定了哪些相邻素数的乘积在左右距离二和四的四个位置上都是素数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first prime input is two, giving product six and a composite minus-two term of four. The input three gives product fifteen and the four prime values in the source.",
+        "correspondence": {
+          "conclusion": "All four offset terms are prime exactly when the input is three, which yields the four values quoted in the comment.",
+          "correspondence": "The first offset determines the center since the product is at least six. On prime inputs the center strictly increases because the positive input strictly increases and the positive successor is nondecreasing. Thus uniqueness of the quadruplet and uniqueness of the input agree, with attainment at three.",
+          "definitions": "The least prime strictly larger than the input is selected as the successor. The center is the product of those two primes, and the four terms are the stated offsets from it.",
+          "hypotheses": "The input is a prime natural number. The successor is fixed by leastness and primality, and natural subtraction is exact at the offsets on the prime-input domain.",
+          "reviewer": "site-review-r8Elt7me98fzUjPfbF43yANLMjT2sXifrk7ZnM9P6ac",
+          "scope": "The second sentence supplies the full conjecture for consecutive prime factors. The first sentence supplies an argued twin-prime specialization. The sequence name and formula specify the ordinary prime quadruplet shape.",
+          "source_statement": "The second sentence of the signed comment in OEIS A136162 singles out eleven, thirteen, seventeen and nineteen as the only quadruplet obtained from the product of a prime and its immediate successor, at input three."
+        },
+        "dependencies": "The target imports Mathlib natural least witnesses, basic primality and infinitude of primes. Its statement uses the same least-witness term as the fixed Trureturing definitions.",
+        "domains": "The input, least witness, product and offsets are natural numbers. Primality starts the domain at two, so the product is always at least six.",
+        "evidence": {
+          "audit_sha256": "b72cd0a65064484232fb602d6be08ddbea7f359265f5d870b8900aa14b1fe0df",
+          "owner_pull_request": 2,
+          "proposal_sha256": "906ec9cf18ff429e96efdd2da9f7219a2414cbbf7e2328f44b9a7d2d65dc4514"
+        },
+        "nonvacuity": "The prime input three produces the required quadruplet, and the biconditional asserts both this existence and uniqueness on all prime inputs.",
+        "preparer": "site-publication-1aa2c67cd9fcf720bcf71537422c0fefe9d38569",
+        "reviewer": "site-review-r8Elt7me98fzUjPfbF43yANLMjT2sXifrk7ZnM9P6ac",
+        "source_sha256": "f2b81065f9ce13fc157520133bd8ba015250c78b63054abef64103d1dca1589a",
+        "target_digest": "2cdebab39ddfb2ea48e7b4c29c4c4fc1b80136f1600ae25e45bc6151b5a53afa"
+      },
       "source": {
         "authors": [
           "Jaroslav Krizek"
@@ -34,7 +58,7 @@
         "revision": "1aa2c67cd9fcf720bcf71537422c0fefe9d38569",
         "sha256": "f2b81065f9ce13fc157520133bd8ba015250c78b63054abef64103d1dca1589a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2cdebab39ddfb2ea48e7b4c29c4c4fc1b80136f1600ae25e45bc6151b5a53afa"
     }
   }
